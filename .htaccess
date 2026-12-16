@@ -15,6 +15,10 @@ AddDefaultCharset UTF-8
   RewriteRule ^(README\.md|\.gitignore|ver-site\.bat)$ - [R=404,L]
   # Vídeo original, sem compressão: não precisa ser publicado
   RewriteRule ^assets/video/video\.mp4$ - [R=404,L]
+  # Imagens originais em PNG: o site usa as versões .webp
+  RewriteRule ^assets/img/(clareamento|endodontia|implante-dent.*|lentes|ortodontia|protocolo)\.png$ - [R=404,L]
+  RewriteRule ^assets/img/hero_home\.jpg$ - [R=404,L]
+  RewriteRule ^assets/img/(dr|dra)_[a-z]+\.jpg$ - [R=404,L]
   # Endereços do WordPress antigo
   RewriteRule ^sitemap_index\.xml$ /sitemap.xml [R=301,L]
   RewriteRule ^page-sitemap\.xml$ /sitemap.xml [R=301,L]

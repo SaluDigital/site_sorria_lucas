@@ -350,7 +350,6 @@ a:hover > .ic-seta { transform: translateX(4px); }
 /* WhatsApp: botão flutuante no computador, barra fixa no celular */
 .zap-flut { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 40; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: #137a3f; color: #fff; box-shadow: 0 14px 26px -12px rgb(0 80 35 / .7); transition: opacity .25s, transform .25s; }
 .zap-flut .ic { width: 30px; height: 30px; }
-.zap-flut.oculto { opacity: 0; pointer-events: none; transform: translateY(12px); }
 .barra { display: none; }
 
 /* Revelação suave ao rolar (só com JavaScript) */
@@ -554,3 +553,28 @@ main { overflow-x: clip; }
   .pros { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.25rem; max-width: 360px; margin-inline: auto; padding: 0; overflow: visible; }
   .ficha-pro { margin-inline: .75rem; text-align: center; }
 }
+
+/* WhatsApp flutuante sempre visível no computador (no celular, é a barra fixa) */
+.zap-flut { animation: chama-zap 2.6s ease-out infinite; }
+.zap-flut:hover { transform: scale(1.08); }
+@keyframes chama-zap { 0% { box-shadow: 0 0 0 0 rgb(19 122 63 / .5); } 70%, 100% { box-shadow: 0 0 0 16px rgb(19 122 63 / 0); } }
+.rodape-base a { font-weight: 600; text-underline-offset: 3px; }
+@media (min-width: 701px) { .rodape-base { padding-bottom: 6rem; } }
+
+/* Topo da home: arte vertical do prêmio, mostrada inteira para não cortar o texto */
+.hero-foto.premio { justify-self: center; width: min(100%, 470px); margin: 26px auto 0; }
+.hero-foto.premio .janela { aspect-ratio: 692 / 789; border-radius: 32px; background: #0d0f14; }
+.hero-foto.premio .janela img { object-position: center; animation: none; }
+.hero-foto.premio::before { inset: -22px -30px 14px 44px; border-radius: 48px; }
+.hero-foto.premio .selo { top: 3%; left: -52px; }
+@media (max-width: 700px) {
+  .hero-foto.premio { width: calc(100% - 1rem); max-width: 420px; }
+  .hero-foto.premio::before { inset: -14px -10px 16px 18px; border-radius: 32px; }
+}
+
+/* Equipe com 5 profissionais: três em cima, dois centralizados embaixo */
+@media (min-width: 701px) {
+  .pros { display: flex; flex-wrap: wrap; justify-content: center; row-gap: 3rem; }
+  .pros li { width: calc((100% - 2 * clamp(1.25rem, 3vw, 2.5rem)) / 3); }
+}
+.ficha-pro .frase { margin: .5rem 0; font-size: .94rem; line-height: 1.5; }

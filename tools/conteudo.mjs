@@ -35,28 +35,39 @@ export const horarios = [
 export const equipe = [
   {
     nome: 'Dra. Mayara Rossetto Bittencourt',
-    especialidade: 'Endodontia',
+    especialidade: 'Reabilitação Oral',
     funcao: 'Responsável técnica',
     cro: 'CRO-MT 6701',
     foto: 'dra-mayara-bittencourt',
-    larguras: [[400, 400], [800, 572]],
-    altura: [572, 731],
+    frase: 'Estética, função e qualidade para sorrisos que transformam vidas.',
   },
   {
     nome: 'Dr. Marcelo A. Bittencourt',
-    especialidade: 'Implantodontia',
+    especialidade: 'Implantes e Prótese Protocolo',
     cro: null,
     foto: 'dr-marcelo-bittencourt',
-    larguras: [[400, 400], [582, 582]],
-    altura: [582, 768],
+    frase: 'Devolvendo função, segurança e autoestima.',
   },
   {
-    nome: 'Dr. Pablo F. Rossetto',
-    especialidade: 'Prótese Dentária',
+    nome: 'Dra. Juliana',
+    especialidade: 'Aparelhos Ortodônticos e Invisalign',
     cro: null,
-    foto: 'dr-pablo-rossetto',
-    larguras: [[400, 400], [800, 800]],
-    altura: [800, 1055],
+    foto: 'dra-juliana',
+    frase: 'Sorrisos alinhados para todas as fases da vida.',
+  },
+  {
+    nome: 'Dra. Larissa',
+    especialidade: 'Endodontia (tratamento de canal)',
+    cro: null,
+    foto: 'dra-larissa',
+    frase: 'Precisão, tecnologia e cuidado para salvar sorrisos.',
+  },
+  {
+    nome: 'Dr. Guilherme',
+    especialidade: 'Harmonização Facial e Facetas de Resina',
+    cro: null,
+    foto: 'dr-guilherme',
+    frase: 'Estética, equilíbrio e naturalidade para realçar o seu sorriso.',
   },
 ];
 
@@ -84,7 +95,7 @@ export const tratamentos = [
     seoTitulo: 'Implante Dentário em Lucas do Rio Verde | Sorria Lucas',
     seoDesc: 'Implantes dentários em Lucas do Rio Verde-MT: unitário, múltiplo, protocolo e enxerto ósseo. Agende sua avaliação na Sorria Lucas pelo WhatsApp.',
     chamada: 'O implante substitui o dente e a raiz por um pino de titânio que sustenta uma prótese fixa. Quando o caso permite, a cirurgia é guiada, sem cortes e sem pontos.',
-    foto: ['consultorio-sorria-lucas', [640, 1130], [1130, 787], 'Consultório da Sorria Lucas com cadeira odontológica e janela para a rua'],
+    foto: ['implante-dentario', [640, 1100], [1100, 962], 'Dentista explicando um implante dentário em um modelo para um paciente'],
     indicado: ['Perda de um, vários ou todos os dentes', 'Próteses móveis que machucam ou se soltam', 'Dificuldade para mastigar alimentos mais firmes', 'Dentes condenados que precisam ser substituídos'],
     etapas: [
       ['Diagnóstico', 'Avaliamos a saúde da boca e, com exames de imagem, se há osso suficiente para receber o implante.'],
@@ -115,6 +126,7 @@ export const tratamentos = [
     seoTitulo: 'Prótese Protocolo em Lucas do Rio Verde | Sorria Lucas',
     seoDesc: 'Prótese protocolo sobre implantes em Lucas do Rio Verde-MT: dentes fixos para quem perdeu a arcada. Agende sua avaliação na Sorria Lucas.',
     chamada: 'Uma arcada completa parafusada sobre implantes. Não sai do lugar para comer, falar ou rir.',
+    foto: ['protese-protocolo', [640, 1100], [1100, 962], 'Dentista mostrando um modelo de prótese protocolo sobre implantes a uma paciente'],
     indicado: ['Quem perdeu todos ou quase todos os dentes', 'Quem usa dentadura e sente que ela se mexe', 'Quem evita certos alimentos por insegurança'],
     etapas: [
       ['Avaliação', 'Exames de imagem mostram onde os implantes podem ser posicionados.'],
@@ -136,6 +148,7 @@ export const tratamentos = [
     seoTitulo: 'Ortodontia e Aparelho Dental em Lucas do Rio Verde | Sorria Lucas',
     seoDesc: 'Aparelho metálico, estético, autoligado, lingual e alinhador transparente em Lucas do Rio Verde-MT. Agende sua avaliação na Sorria Lucas.',
     chamada: 'Tratamento para crianças, jovens e adultos. Além de alinhar o sorriso, corrige a posição dos dentes e melhora a mastigação.',
+    foto: ['aparelho-ortodontico', [640, 1100], [1100, 962], 'Paciente com aparelho ortodôntico sorrindo no espelho ao lado da dentista, que segura um alinhador'],
     indicado: ['Dentes apinhados ou com espaços', 'Mordida cruzada, aberta ou profunda', 'Dificuldade de higienizar por causa da posição dos dentes', 'Desconforto ao mastigar'],
     etapas: [
       ['Avaliação', 'Examinamos a boca e definimos os exames necessários.'],
@@ -166,6 +179,7 @@ export const tratamentos = [
     seoTitulo: 'Lentes de Contato Dental em Lucas do Rio Verde | Sorria Lucas',
     seoDesc: 'Lentes de contato dental em Lucas do Rio Verde-MT com planejamento individual do sorriso. Agende sua avaliação na Sorria Lucas pelo WhatsApp.',
     chamada: 'Lâminas muito finas, coladas na frente dos dentes, para harmonizar o sorriso respeitando o seu rosto.',
+    foto: ['lentes-de-contato-dental', [640, 1100], [1100, 962], 'Dentista comparando uma lente de contato dental com o sorriso da paciente'],
     indicado: ['Manchas que o clareamento não resolve', 'Pequenos espaços entre os dentes', 'Dentes curtos, desgastados ou com formato irregular'],
     etapas: [
       ['Análise do sorriso', 'Avaliamos dentes, gengiva, mordida e o que você deseja mudar.'],
@@ -187,6 +201,7 @@ export const tratamentos = [
     seoTitulo: 'Clareamento Dental em Lucas do Rio Verde | Sorria Lucas',
     seoDesc: 'Clareamento dental de consultório e caseiro supervisionado em Lucas do Rio Verde-MT. Agende sua avaliação na Sorria Lucas pelo WhatsApp.',
     chamada: 'O clareamento devolve luminosidade ao sorriso. Feito com orientação, respeita o esmalte e controla a sensibilidade.',
+    foto: ['clareamento-dental', [640, 1100], [1100, 962], 'Dentista mostrando uma moldeira de clareamento dental a uma paciente'],
     indicado: ['Dentes amarelados pela idade', 'Manchas de café, chá, vinho ou cigarro', 'Preparo do sorriso para uma data especial'],
     etapas: [
       ['Avaliação', 'Checamos cáries, gengiva e restaurações antes de clarear.'],
@@ -230,6 +245,7 @@ export const tratamentos = [
     seoTitulo: 'Tratamento de Canal em Lucas do Rio Verde | Sorria Lucas',
     seoDesc: 'Endodontia em Lucas do Rio Verde-MT: tratamento de canal com anestesia para aliviar a dor e manter o seu dente. Agende pelo WhatsApp.',
     chamada: 'Quando a parte interna do dente inflama ou infecciona, o tratamento de canal remove a causa e permite manter o seu dente natural.',
+    foto: ['tratamento-de-canal', [640, 1100], [1100, 962], 'Dentista explicando o tratamento de canal em um modelo de dente'],
     indicado: ['Dor espontânea ou que não passa', 'Sensibilidade prolongada ao quente ou ao frio', 'Dente escurecido', 'Inchaço ou bolinha na gengiva'],
     etapas: [
       ['Diagnóstico', 'Testes e radiografia identificam o dente e a causa.'],

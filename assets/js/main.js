@@ -15,18 +15,14 @@
   }
 
   const ano = $('[data-ano]');
-  if (ano) ano.textContent = new Date().getFullYear();
+  if (ano) ano.textContent = Math.max(2027, new Date().getFullYear());
 
   /* Topo, menu e botão flutuante */
   const topo = $('.topo');
-  const flut = $('.zap-flut');
   const aoRolar = () => {
     const total = raiz.scrollHeight - innerHeight;
     topo.style.setProperty('--lido', total > 0 ? Math.min(1, scrollY / total) : 0);
     topo.classList.toggle('rolou', scrollY > 8);
-    // Some no topo (já há botão) e no rodapé (para não cobrir texto)
-    const noFim = innerHeight + scrollY > raiz.scrollHeight - 160;
-    flut.classList.toggle('oculto', scrollY < 500 || noFim);
   };
   addEventListener('scroll', aoRolar, { passive: true });
   aoRolar();

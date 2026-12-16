@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { clinica as c, horarios, equipe, depoimentos, tratamentos } from './conteudo.mjs';
 
 const RAIZ = fileURLToPath(new URL('..', import.meta.url));
-const ANO = new Date().getFullYear();
+const ANO = Math.max(2027, new Date().getFullYear());
 // Muda quando o CSS/JS muda, para o navegador não usar a versão antiga em cache
 const versao = (arq) => createHash('md5').update(readFileSync(RAIZ + arq)).digest('hex').slice(0, 8);
 const V_CSS = versao('assets/css/style.css');
@@ -159,7 +159,7 @@ ${corpo}
   </div>
   <div class="wrap rodape-base">
     <p>© <span data-ano>${ANO}</span> ${c.nome}. Todos os direitos reservados.</p>
-    <p>Desenvolvido por SuperDental®</p>
+    <p>Desenvolvido por <a href="https://superdental.com.br/" ${EXT}>SuperDental®</a></p>
   </div>
 </footer>
 <a class="zap-flut" href="${zap()}" ${EXT} aria-label="Falar pelo WhatsApp">${I.zap}</a>
@@ -286,8 +286,8 @@ function home() {
       </div>
       ${nota}
     </div>
-    <div class="hero-foto">
-      <div class="janela">${img('equipe-sorria-lucas', [640, 1084], [1084, 773], 'Equipe da Sorria Lucas sorrindo na clínica em Lucas do Rio Verde', { eager: true, sizes: '(max-width: 900px) 100vw, 640px' })}</div>
+    <div class="hero-foto premio">
+      <div class="janela">${img('premio-melhor-clinica', [480, 692], [692, 789], 'Representantes da Sorria Lucas com o troféu: 3º ano seguido como melhor clínica odontológica de Lucas do Rio Verde', { eager: true, sizes: '(max-width: 900px) 100vw, 460px' })}</div>
       <span class="selo" aria-hidden="true">${icone('infantil')}<span><b>Para toda a família</b><small>de crianças a adultos</small></span></span>
       ${status}
     </div>
@@ -340,10 +340,11 @@ ${faixa}
     <ul class="pros">${equipe
       .map(
         (p) => `<li class="revela">
-      <div class="retrato">${img(p.foto, p.larguras, p.altura, `${p.nome}, ${p.especialidade}, na Sorria Lucas`, { sizes: '(max-width: 700px) 80vw, 370px' })}</div>
+      <div class="retrato">${img(p.foto, [300, 560], [560, 700], `${p.nome}, ${p.especialidade}, na Sorria Lucas`, { sizes: '(max-width: 700px) 90vw, 360px' })}</div>
       <div class="ficha-pro">
       <h3>${p.nome}</h3>
       <p class="esp">${p.especialidade}${p.funcao ? ` · ${p.funcao}` : ''}</p>
+      <p class="frase">${p.frase}</p>
       <p class="cro">${p.cro ?? 'CRO-MT a confirmar'}</p>
       </div>
     </li>`,
@@ -390,7 +391,7 @@ ${instagramBloco()}
     caminho: '',
     titulo: 'Dentista em Lucas do Rio Verde | Sorria Lucas Odontologia',
     desc: 'Clínica odontológica da família em Lucas do Rio Verde-MT: implantes, ortodontia, lentes de contato dental, clareamento e odontopediatria. Agende pelo WhatsApp.',
-    preload: `<link rel="preload" as="image" href="assets/img/equipe-sorria-lucas-1084.webp" imagesrcset="assets/img/equipe-sorria-lucas-640.webp 640w, assets/img/equipe-sorria-lucas-1084.webp 1084w" imagesizes="(max-width: 900px) 100vw, 640px">\n`,
+    preload: `<link rel="preload" as="image" href="assets/img/premio-melhor-clinica-692.webp" imagesrcset="assets/img/premio-melhor-clinica-480.webp 480w, assets/img/premio-melhor-clinica-692.webp 692w" imagesizes="(max-width: 900px) 100vw, 460px">\n`,
     ld: [ldClinica, { '@type': 'WebSite', '@id': c.url + '#site', url: c.url, name: c.nome, inLanguage: 'pt-BR' }],
     corpo,
   });
